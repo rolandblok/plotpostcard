@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Postcard Back</title>
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<div id="panel">
+
+  <div class="group">
+    <div class="group-title">Card</div>
+    <div class="row">
+      <label>Size</label>
+      <select id="card-size">
+        <option value="a6" selected>A6 (148 × 105)</option>
+        <option value="a5">A5 (210 × 148)</option>
+        <option value="c15">15 × 10 cm</option>
+        <option value="custom">Custom</option>
+      </select>
+    </div>
+    <div id="custom-card" style="display:none">
+      <div class="row">
+        <label>Width (mm)</label>
+        <input type="number" id="card-w" value="148" min="50" max="500" step="1">
+      </div>
+      <div class="row">
+        <label>Height (mm)</label>
+        <input type="number" id="card-h" value="105" min="50" max="500" step="1">
+      </div>
+    </div>
+    <div class="row">
+      <label>Margin (mm)</label>
+      <input type="number" id="margin" value="5" min="0" max="30" step="0.5">
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="group">
+    <div class="group-title">Layout</div>
+    <div class="row">
+      <label>Separator %</label>
+      <input type="range" id="sep-pos" min="30" max="70" step="0.5" value="50">
+      <span id="sep-pos-val">50.0</span>
+    </div>
+    <div class="row">
+      <label>Stamp W (mm)</label>
+      <input type="number" id="stamp-w" value="20" min="5" max="60" step="0.5">
+    </div>
+    <div class="row">
+      <label>Stamp H (mm)</label>
+      <input type="number" id="stamp-h" value="24" min="5" max="60" step="0.5">
+    </div>
+    <label class="check">
+      <input type="checkbox" id="stamp-perf" checked>
+      Perforated stamp edge
+    </label>
+    <div class="row">
+      <label>Address lines</label>
+      <input type="number" id="addr-lines" value="4" min="1" max="6" step="1">
+    </div>
+    <div class="row">
+      <label>Line spacing</label>
+      <input type="number" id="line-spacing" value="9" min="4" max="20" step="0.5">
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="group">
+    <div class="group-title">Address</div>
+    <input type="text" id="addr-name"    placeholder="Name"       value="J. Jansen">
+    <input type="text" id="addr-street"  placeholder="Address"    value="Dorpsstraat 1">
+    <input type="text" id="addr-zip"     placeholder="Zip + city" value="1234 AB Eindhoven">
+    <input type="text" id="addr-country" placeholder="Country"    value="NETHERLANDS">
+    <div class="row">
+      <label>Text height</label>
+      <input type="number" id="addr-size" value="4" min="1" max="10" step="0.25">
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="group">
+    <div class="group-title">Message</div>
+    <textarea id="msg-text" rows="6" placeholder="Message…">Dear Sam,
+
+Greetings from the mountains! Wish you were here.
+
+Roland</textarea>
+    <div class="row">
+      <label>Text height</label>
+      <input type="number" id="msg-size" value="3.5" min="1" max="10" step="0.25">
+    </div>
+    <div class="row">
+      <label>Leading ×</label>
+      <input type="number" id="msg-leading" value="1.7" min="1" max="4" step="0.1">
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="group">
+    <div class="group-title">Signature</div>
+    <textarea id="sig-text" rows="2" placeholder="Signature text">studio
+rolandblok.net</textarea>
+    <label class="check">
+      <input type="checkbox" id="qr-enable" checked>
+      Draw QR code
+    </label>
+    <input type="text" id="qr-content" placeholder="QR content" value="https://rolandblok.net">
+    <div class="row">
+      <label>Text height</label>
+      <input type="number" id="sig-size" value="3" min="1" max="10" step="0.25">
+    </div>
+    <div class="row">
+      <label>Align</label>
+      <select id="sig-align">
+        <option value="left">Left</option>
+        <option value="right" selected>Right</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>QR size (mm)</label>
+      <input type="number" id="qr-size" value="15" min="8" max="60" step="0.5">
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="group">
+    <div class="group-title">SVG output</div>
+    <div class="row">
+      <label>Stroke width</label>
+      <input type="range" id="stroke" min="0.05" max="2" step="0.05" value="0.3">
+      <span id="stroke-val">0.30</span>
+    </div>
+  </div>
+  <button id="save-svg">Save SVG</button>
+
+  <hr>
+
+  <div class="group">
+    <div class="group-title">G-code output</div>
+    <div class="row">
+      <label>Pen down</label>
+      <input type="text" id="gcode-z-down" value="M3 S20">
+    </div>
+    <div class="row">
+      <label>Pen up</label>
+      <input type="text" id="gcode-z-up" value="M5">
+    </div>
+    <div class="row">
+      <label>Dwell (s)</label>
+      <input type="number" id="gcode-dwell" value="0.1" min="0" max="5" step="0.05">
+    </div>
+    <div class="row">
+      <label>Write speed</label>
+      <input type="number" id="gcode-f-draw" value="3000" min="1" max="30000" step="100">
+    </div>
+    <div class="row">
+      <label>Move speed</label>
+      <input type="number" id="gcode-f-move" value="3000" min="1" max="30000" step="100">
+    </div>
+  </div>
+  <button id="save-gcode">Save G-code</button>
+
+  <hr>
+
+  <div id="status"></div>
+
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script src="hershey.js?v=1"></script>
+<script src="qrcode.js?v=1"></script>
+<script src="script.js?v=7"></script>
+
+</body>
+</html>
